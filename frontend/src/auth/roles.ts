@@ -4,6 +4,7 @@ export type Role = (typeof ROLES)[number];
 
 const DASHBOARDS: Record<string, Role[]> = {
   pipeline: ["officer", "branch_manager"],
+  appointments: ["officer", "branch_manager"],
   copilot: ["officer"],
   crosssell: ["rm"],
   value: ["rm", "branch_manager"],
@@ -13,5 +14,4 @@ const DASHBOARDS: Record<string, Role[]> = {
   executive: ["regional_head", "strategy"],
   admin: ["admin", "analyst"],
 };
-
 export const canOpen = (role: Role, dashboard: string) => DASHBOARDS[dashboard]?.includes(role) ?? false;
